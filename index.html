@@ -335,6 +335,9 @@
     .cine.b { bottom: 0 }
     .cine-line { position: fixed; z-index: 151; left: 0; right: 0; top: 50%; height: 2px; background: var(--sun); transform: scaleX(0); visibility: hidden }
     .intro .cine, .playing .cine, .playing .cine-line { visibility: visible }
+    /* once playing, the bars rest off screen, so they can never close again when their animation ends */
+    .playing .cine.t { transform: translateY(-101%) }
+    .playing .cine.b { transform: translateY(101%) }
     .intro .hero-txt, .intro .otw { visibility: hidden }
 
     .anim .fx { opacity: 0; transform: var(--from, translateY(40px)) }
