@@ -112,8 +112,8 @@
       const wide = () => asp > 1.05, back = () => wide() ? Math.max(5.7, 10 / asp) : 2.3 / (tf * asp), off = () => wide() ? 1.6 : 0;
       const corridor = Array.from({ length: 14 }, (_, k) => ({ t: (k * 5 + (k > 6)) % 6, x: k % 2 ? -3.1 : 3.1, y: 1.5, z: 58 - (k >> 1) * 6.5 - (k % 2) * 3.2, yaw: k % 2 ? .7 : -.7, w: 4.6 }));
 
-      // phones: the screens hang in the sky, whole, and the camera flies underneath them
-      const overhead = Array.from({ length: 8 }, (_, k) => ({ t: [0, 1, 5, 3, 4, 2][k % 6], x: 0, y: 4.75, z: 55 - k * 7, yaw: 0, w: 2.75 }));
+      // phones: the same corridor turned on its side, with screens above and below the flight path
+      const stack = Array.from({ length: 14 }, (_, k) => ({ t: (k * 5 + (k > 6)) % 6, x: 0, up: k % 2 ? -3.4 : 3.4, z: 54 - (k >> 1) * 7 - (k % 2) * .8, yaw: 0, w: 2.75 }));
 
       function frame(now) {
         requestAnimationFrame(frame); if (lost) return;
@@ -129,7 +129,7 @@
         const fly = io(clamp((t - .6) / 3.5)), open = ss(3.35, 4.7, t);
         const enter = ss(0, 1, (sy - H * .25) / (L.work - H * .25)), u = clamp((sy - L.work) / (L.workH - H)) * 6, i = Math.min(5, Math.floor(u)), f = u - i, pos = i < 5 ? i + ss(.56, 1, f) : 5, fr = pos - Math.floor(pos);
         const n = Math.round(pos), swing = Math.sin(fr * Math.PI), sd = side(Math.floor(pos));
-        const cz = mix(mix(66, 7, fly), zi(0) + D, enter) - pos * GAP, cam = [(wide() ? -sd * swing * 1.75 : 0) + px * .5, 1.3 + swing * .25 - py * .25, cz];
+        const cz = mix(mix(66, 7, fly), zi(0) + D, enter) - pos * GAP, cam = [(wide() ? -sd * swing * 1.75 : 0) + px * .5, 1.3 + swing * .25 - py * .25 + (wide() || introDone ? 0 : 5 * (1 - ss(.75, 1, fly))), cz];
         const inWork = ss(.8, 1, enter);
         const pitch = mix(mix(.02, .135, fly), .05, enter) + (wide() ? 0 : -.0 * enter), yaw = px * -.05 + (wide() ? sd * swing * .16 : 0), roll = (wide() ? sd * swing * .05 : 0) + Math.sin(fly * Math.PI) * .035;
         const el = mix(pitch + mix(.03, wide() ? .055 : .075, fly), mix(.02, .055, inWork), ss(0, .75, enter)), az = mix(mix(0, wide() ? .36 : .1, ss(.1, .9, a)), side(n) * .0 + mix(side(Math.floor(pos)), side(Math.min(5, Math.floor(pos) + 1)), fr) * (wide() ? .27 : 0), inWork);
@@ -139,7 +139,7 @@
         const cy = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr2 = Math.sin(roll);
         // columns: right, up, back
         const r0 = [cy, 0, -syw], u0 = [syw * sp, cp, cy * sp], b0 = [syw * cp, -sp, cy * cp];
-        const Mx = [0, 1, 2].map(k => r0[k] * cr + u0[k] * sr2).concat([0, 1, 2].map(k => u0[k] * cr - r0[k] * sr2), b0), oy = wide() ? 0 : mix(mix(-.2, .12, fly), .36 + .21 * clamp((770 - H) / 130), inWork);
+        const Mx = [0, 1, 2].map(k => r0[k] * cr + u0[k] * sr2).concat([0, 1, 2].map(k => u0[k] * cr - r0[k] * sr2), b0), oy = wide() ? 0 : mix(mix(-.06, .12, ss(.6, 1, fly)), .36 + .21 * clamp((770 - H) / 130), inWork);
         const wake = ss(.1, 1.1, t), glow = (introDone ? 1 : wake * mix(.75, 1, open)), flare = introDone ? 0 : (wake * .35 * (1 - ss(1.2, 2.4, t)) + ss(3.2, 3.8, t) * (1 - ss(3.9, 5.2, t)) * 1.1);
 
         gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.BLEND); gl.useProgram(A.p); const U = A.u;
@@ -148,7 +148,7 @@
         gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
 
         const list = [];
-        if (!introDone && t > .2) (wide() ? corridor : overhead).forEach(s => list.push({ ...s, far: wide() ? 34 : 30, lit: ss(26, 9, cz - s.z) }));
+        if (!introDone && t > .2) (wide() ? corridor : stack).forEach(s => list.push({ ...s, y: s.up ? cam[1] + s.up : s.y, far: wide() ? 34 : 30, lit: ss(26, 9, cz - s.z) }));
         if (inWork > .02) for (let k = 0; k < 6; k++) { const d = cz - zi(k); if (d > .3 && d < GAP + D + 2) list.push({ t: k, x: side(k) * off(), y: 1.42 + (wide() ? 0 : 6 * ss(0, .42, pos - k)), z: zi(k), yaw: -side(k) * (wide() ? .2 : 0), w: 4.1, far: (GAP + D) * (k ? .98 : 1.6 * ss(0, .6, inWork) + .001), lit: ss(D * 1.9, D * 1.12, d) }) }
         if (list.length) {
           gl.enable(gl.BLEND); gl.useProgram(B.p); const V = B.u; gl.bindBuffer(gl.ARRAY_BUFFER, sheet); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.uniform1i(V.tex, 0);
