@@ -2401,10 +2401,10 @@
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: clamp(20px, 3vw, 36px);
+      padding: clamp(20px, 3vw, 32px);
       position: relative;
       overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease
     }
 
     .icard::before {
@@ -2414,12 +2414,24 @@
       top: 0;
       bottom: 0;
       width: 3px;
-      background: linear-gradient(to bottom, var(--accent), var(--accent2))
+      background: linear-gradient(to bottom, var(--brand-color, var(--accent)), rgba(124, 110, 247, 0.2))
+    }
+
+    .icard::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--brand-color, var(--accent)), transparent 55%);
+      opacity: 0.45
     }
 
     .icard:hover {
       border-color: rgba(124, 110, 247, 0.35);
-      transform: translateY(-3px)
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22)
     }
 
     .icard-head {
@@ -2427,49 +2439,122 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 6px
+      gap: 14px;
+      margin-bottom: 16px
+    }
+
+    .icard-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      flex: 1 1 260px
+    }
+
+    .icard-logo {
+      width: 68px;
+      height: 58px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.3s ease
+    }
+
+    .icard:hover .icard-logo {
+      transform: scale(1.05)
+    }
+
+    .icard-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block
+    }
+
+    .icard-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0
     }
 
     .icard-title {
       font-family: 'Syne', sans-serif;
       font-size: clamp(17px, 2vw, 22px);
       font-weight: 700;
-      letter-spacing: -0.4px
+      letter-spacing: -0.4px;
+      line-height: 1.25
     }
 
     .icard-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 14px
+      gap: 6px 12px;
+      align-items: center
     }
 
     .icard-company {
       font-size: 14px;
       font-weight: 500;
-      color: var(--accent);
-      display: flex;
+      color: var(--brand-color, var(--accent));
+      display: inline-flex;
       align-items: center;
-      gap: 5px
-    }
-
-    .icard-company::before {
-      content: '';
-      display: inline-block;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent)
+      gap: 6px
     }
 
     .icard-loc {
       font-size: 13px;
       color: var(--muted);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 4px
+    }
+
+    .icard-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0
+    }
+
+    .icard-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 20px;
+      padding: 3px 10px;
+      white-space: nowrap
+    }
+
+    .icard-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse-dot 2s ease-in-out infinite
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1) }
+      50% { opacity: 0.45; transform: scale(0.85) }
     }
 
     .icard-date {
@@ -2478,7 +2563,7 @@
       background: rgba(124, 110, 247, 0.1);
       border: 1px solid rgba(124, 110, 247, 0.18);
       border-radius: 20px;
-      padding: 2px 10px;
+      padding: 4px 12px;
       letter-spacing: 0.3px;
       white-space: nowrap
     }
@@ -2487,7 +2572,8 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px
+      gap: 9px;
+      padding-left: 84px
     }
 
     .icard-bullets li {
@@ -2506,8 +2592,29 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      background: linear-gradient(135deg, var(--brand-color, var(--accent)), var(--accent3));
       flex-shrink: 0
+    }
+
+    @media(max-width: 640px) {
+      .icard-identity {
+        align-items: flex-start
+      }
+
+      .icard-logo {
+        width: 58px;
+        height: 48px;
+        border-radius: 12px
+      }
+
+      .icard-right {
+        justify-content: flex-start;
+        padding-left: 0
+      }
+
+      .icard-bullets {
+        padding-left: 0
+      }
     }
 
     /* Reveal animation */
@@ -3482,14 +3589,46 @@
     <h2 class="stitle reveal">My <em>Internships</em></h2>
     <div class="ilist">
 
-      <div class="icard reveal">
+      <div class="icard reveal" style="--brand-color: #a5b4fc;">
         <div class="icard-head">
-          <div class="icard-title">Machine Learning Intern</div>
-          <span class="icard-date">1 Nov 2025 – 30 Nov 2025</span>
+          <div class="icard-identity">
+            <div class="icard-logo">
+              <img src="unada_logo.png" alt="Unada Labs Logo" loading="lazy">
+            </div>
+            <div class="icard-heading">
+              <div class="icard-title">AI Intern</div>
+              <div class="icard-meta">
+                <span class="icard-company">Unada Labs</span>
+              </div>
+            </div>
+          </div>
+          <div class="icard-right">
+            <span class="icard-status">Current</span>
+            <span class="icard-date">Dec 2026 – Present</span>
+          </div>
         </div>
-        <div class="icard-meta">
-          <span class="icard-company">Prodigy InfoTech</span>
-          <span class="icard-loc">📍 Remote</span>
+        <ul class="icard-bullets">
+          <li>Working as an AI Intern, contributing to artificial intelligence initiatives and development workflows.</li>
+        </ul>
+      </div>
+
+      <div class="icard reveal" style="--brand-color: #3b82f6;">
+        <div class="icard-head">
+          <div class="icard-identity">
+            <div class="icard-logo">
+              <img src="prodigy_infotech_logo.jpg" alt="Prodigy InfoTech Logo" loading="lazy">
+            </div>
+            <div class="icard-heading">
+              <div class="icard-title">Machine Learning Intern</div>
+              <div class="icard-meta">
+                <span class="icard-company">Prodigy InfoTech</span>
+                <span class="icard-loc">📍 Remote</span>
+              </div>
+            </div>
+          </div>
+          <div class="icard-right">
+            <span class="icard-date">1 Nov 2025 – 30 Nov 2025</span>
+          </div>
         </div>
         <ul class="icard-bullets">
           <li>Built a real-time Hand Gesture Recognition model using OpenCV and Python, achieving 92% detection
@@ -3499,14 +3638,23 @@
         </ul>
       </div>
 
-      <div class="icard reveal">
+      <div class="icard reveal" style="--brand-color: #e07a2b;">
         <div class="icard-head">
-          <div class="icard-title">AI Research Intern</div>
-          <span class="icard-date">May 2024 – July 2024</span>
-        </div>
-        <div class="icard-meta">
-          <span class="icard-company">Vishwamanthan Research Foundation</span>
-          <span class="icard-loc">📍 Nagpur, India</span>
+          <div class="icard-identity">
+            <div class="icard-logo">
+              <img src="vishwamanthan_logo.png" alt="Vishwamanthan Research Foundation Logo" loading="lazy">
+            </div>
+            <div class="icard-heading">
+              <div class="icard-title">AI Research Intern</div>
+              <div class="icard-meta">
+                <span class="icard-company">Vishwamanthan Research Foundation</span>
+                <span class="icard-loc">📍 Nagpur, India</span>
+              </div>
+            </div>
+          </div>
+          <div class="icard-right">
+            <span class="icard-date">May 2024 – July 2024</span>
+          </div>
         </div>
         <ul class="icard-bullets">
           <li>Conducted AI/ML research in agriculture by analyzing soil characteristics and crop suitability using
