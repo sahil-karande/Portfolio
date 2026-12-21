@@ -78,7 +78,7 @@
     header.on, header:has(nav.open) { background: rgba(10, 7, 17, .97) }
     .logo { font: 800 18px/1 var(--disp); font-stretch: 125%; text-decoration: none; margin-right: auto; white-space: nowrap }
     nav { display: flex; gap: 22px } nav a { text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; background: linear-gradient(var(--sun), var(--sun)) 0 calc(100% - 4px) / 0 2px no-repeat; transition: background-size .35s var(--ease) } nav a:hover, nav a.active { background-size: 100% 2px }
-    .askb { min-height: 42px; padding: 0 14px 0 16px; font-size: 16px; gap: 12px; white-space: nowrap } .askb kbd { font: 500 13px 'Hanken Grotesk', sans-serif; opacity: .75 }
+    .askb { min-height: 42px; padding: 0 14px 0 16px; font-size: 16px; gap: 12px; white-space: nowrap } .askb span { margin-left: -8px } .askb kbd { font: 500 13px 'Hanken Grotesk', sans-serif; opacity: .75 }
     .ham { display: none; flex: none; width: 44px; height: 44px; border: 0; background: none; position: relative } .ham span { position: absolute; left: 10px; right: 10px; height: 2px; top: 17px; background: currentColor; transition: transform .3s } .ham span + span { top: 26px }
     .ham[aria-expanded=true] span { transform: translateY(4.5px) rotate(45deg) } .ham[aria-expanded=true] span + span { transform: translateY(-4.5px) rotate(-45deg) }
 
@@ -114,7 +114,7 @@
     .proj.now { visibility: visible } .proj.now .p-in { pointer-events: auto } .proj.now .p-in > * { opacity: 1; transform: none; transition: opacity .7s calc(var(--n) * 60ms), transform 1s var(--ease) calc(var(--n) * 60ms) }
     .p-sub { font-size: 20px; font-weight: 600; margin: 16px 0 14px } .p-tech { margin: 14px 0 26px; font-weight: 600 }
     .app { position: absolute; top: 50%; right: 5vw; width: 53vw; aspect-ratio: 2; transform: translateY(-54%); border-radius: 20px } .proj:nth-child(even) .app { right: auto; left: 5vw } .app img { display: none } .proj.now .app { pointer-events: auto }
-    .w-top { position: absolute; left: var(--pad); right: var(--pad); top: 100px } .w-top h2 { font-size: 22px; letter-spacing: 0 }
+    .w-top { position: absolute; left: var(--pad); right: var(--pad); top: 100px } .w-top h2 { font-size: 22px; letter-spacing: 0 } .w-top { opacity: 0; transition: opacity .4s } .w-top.on, .flat .w-top { opacity: 1 }
     .w-nav { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 30px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px } .w-nav button { border: 0; background: none; text-align: left; font-size: 16px; font-weight: 500; padding: 14px 0 6px; position: relative; opacity: .75; transition: opacity .3s } .w-nav button:hover, .w-nav .now { opacity: 1 }
     .w-nav button::before, .w-nav button::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: rgba(255, 243, 226, .3) } .w-nav button::after { background: var(--fg); transform: scaleX(var(--p, 0)); transform-origin: 0 }
 
@@ -160,7 +160,7 @@
     /* ask, viewer, sound */
     dialog { border: 0; background: none; color: var(--fg) } dialog::backdrop { background: rgba(5, 3, 9, .86) }
     #askd { width: min(720px, calc(100vw - 32px)); margin: 13vh auto auto; background: #1a121f; border-radius: 22px; padding: 24px } #askd label { font: 800 22px/1.2 var(--disp); font-stretch: 112%; display: block; margin-bottom: 14px } #ask { width: 100%; background: #0a0711; border: 1.5px solid #7b6a78; border-radius: 12px; padding: 15px 18px; font-size: 19px } #ask:focus { outline: 0; border-color: var(--sun) }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px } .chips button { border: 1px solid #5d4c5f; background: none; border-radius: 10px; min-height: 42px; padding: 0 15px; font-size: 16px } .chips button:hover { border-color: var(--sun); color: var(--sun) }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px } .chips button { border: 1px solid #5d4c5f; background: none; border-radius: 10px; min-height: 42px; padding: 0 12px; font-size: 15px } .chips button:hover { border-color: var(--sun); color: var(--sun) }
     .hits { max-height: 52vh; overflow: auto; margin-top: 12px } .hits:empty { display: none } .hits a { display: block; text-decoration: none; padding: 13px 14px; border-radius: 12px } .hits a:is(:hover, :focus-visible, :first-child) { background: #2d2033 } .hits b { font-size: 18px } .hits i { font-style: normal; color: var(--sun); font-size: 15px; margin-left: 10px } .hits span { display: block; color: var(--mut); font-size: 16px; line-height: 1.45 } mark { background: none; color: var(--sun) }
     #box { width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden } #box[open] { display: grid; place-items: center } #box img { max-width: 94vw; max-height: 80dvh; width: 1300px; object-fit: contain; border-radius: 10px } #box img.rot { position: absolute; left: 50%; top: 50%; width: auto; max-width: 78dvh; max-height: 92vw; transform: translate(-50%, -50%) rotate(-90deg) } .x { position: absolute; z-index: 2; right: 16px; top: 16px } .cap { position: absolute; bottom: 18px; left: 20px; right: 20px; text-align: center }
     .sound { position: fixed; right: 16px; bottom: 92px; z-index: 60; width: 46px; height: 46px; border: 0; border-radius: 14px; background: rgba(10, 7, 17, .82); display: grid; place-items: center; transition: opacity .4s } .sound:hover { background: var(--sun); color: var(--ink) } .sound svg { width: 20px } .sound .on, .sound[aria-pressed=true] .offi { display: none } .sound[aria-pressed=true] .on { display: block } .intro .sound { opacity: 0 }
@@ -177,6 +177,7 @@
       nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: #1a121f; padding: 14px 24px 22px; border-radius: 16px } nav.open { display: flex } nav a { font-size: 22px; padding: 10px 0; width: max-content }
     }
     @media (max-aspect-ratio: 105/100) {
+      .bars i { height: 7vh } .skipi { bottom: calc(3.5vh - 22px) } .stage::before { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(8, 5, 14, .78) 45%) }
       h1 { flex-direction: column; top: auto; bottom: 252px; gap: .06em; z-index: 2 } .shade { height: 62%; background: linear-gradient(transparent, rgba(11, 4, 14, .85) 60%) } .photo { height: 56%; bottom: 31%; -webkit-mask: linear-gradient(#000 48%, transparent 80%); mask: linear-gradient(#000 48%, transparent 80%) } .h-foot { flex-direction: column; align-items: start; gap: 18px; bottom: 24px }
       .p-in, .proj:nth-child(even) .p-in { left: var(--pad); right: var(--pad); width: auto; top: auto; bottom: 74px; transform: none } .app, .proj:nth-child(even) .app { left: 4vw; right: 4vw; width: auto; top: 28% ; transform: translateY(-50%) }
       .w-nav { gap: 6px; bottom: 26px; right: 76px } .sound { bottom: 14px; right: 14px } .w-nav button { font-size: 0; min-height: 34px; padding: 0 } .w-top { top: 90px } .proj h3, .proj.long h3 { font-size: clamp(34px, 8.6vw, 74px) }
@@ -188,6 +189,11 @@
       .kwrap { perspective: none } .kit { transform: none; border-radius: 22px } .kr ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 15px } .kr { margin-top: 26px } .kr h3 { position: static; width: auto; height: auto; clip-path: none; color: var(--fg); font-size: 18px; margin-bottom: 12px } .key { height: 82px; padding: 10px 7px 9px; font-size: 13px } .lcd { padding: 14px 16px; min-height: 74px } .lcd span { font-size: 15px }
       .award { --ph: 220px } .flat .proj { grid-template-columns: minmax(0, 1fr); gap: 24px }
     }
+    @media (max-aspect-ratio: 105/100) and (max-height: 760px) and (max-width: 860px) {
+      .h-foot p:not(.role) { display: none } h1 { bottom: 172px } .photo { height: 58%; bottom: 33% } .w-top { display: none } .flat .w-top { display: block }
+      .p-in, .proj:nth-child(even) .p-in { bottom: 74px } .proj h3, .proj.long h3 { font-size: 31px } .p-sub { font-size: 17px; margin: 7px 0 5px } .p-desc { font-size: 15px; line-height: 1.42 } .p-tech { font-size: 15px; line-height: 1.35; margin: 7px 0 11px } .proj .btn { min-height: 46px; padding: 0 12px; font-size: 15px } .proj .row { gap: 8px; flex-wrap: nowrap; white-space: nowrap }
+    }
+    @media (max-width: 389px) { .sec h2 { font-size: 10vw } .askb span { display: none } .h-foot .btn { padding: 0 18px } .key { font-size: 12px; padding: 10px 5px 9px } }
     @media (max-width: 480px) { .logo { font-stretch: 92% } .askb { padding: 0 12px; font-size: 15px } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { transition: none !important } }
   </style>
@@ -201,7 +207,7 @@
   <header>
     <a class="logo" href="#hero">Sahil Karande</a>
     <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#dashboards">Dashboards</a><a href="#toolkit">Toolkit</a><a href="#internships">Internships</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
-    <button class="btn askb" type="button">Ask my portfolio <kbd>Ctrl K</kbd></button>
+    <button class="btn askb" type="button" aria-label="Ask my portfolio">Ask<span>my portfolio</span> <kbd>Ctrl K</kbd></button>
     <button class="ham" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </header>
 
@@ -481,7 +487,7 @@
     fitName(); addEventListener('resize', fitName); document.fonts.ready.then(fitName);
 
     /* ═══ THE 3D WORLD ═══ */
-    const photo = $('.photo'), shade = $('.shade'), work = $('#work'), projs = $$('.proj'), stops = $$('.w-nav button');
+    const canvas = $('#world'), topLine = $('.w-top'), photo = $('.photo'), shade = $('.shade'), work = $('#work'), projs = $$('.proj'), stops = $$('.w-nav button');
     let lay = {}, current = -1, world = null;
     const measure = () => { lay = { work: work.offsetTop, workH: work.offsetHeight, end: work.offsetTop + work.offsetHeight } };
     measure(); addEventListener('resize', measure); document.fonts.ready.then(measure);
@@ -497,7 +503,10 @@
         photo.style.transformOrigin = '50% 40%'; photo.style.transform = `translate(calc(-50% + ${s.px * -26}px), ${s.py * -10 + s.a * 60}px) scale(${(s.done ? 1 : Math.min(1, s.k)) * (1 + s.a * .5)})`;
         h1.style.transform = `translate(${s.px * 16}px, ${s.a * -90}px)`; h1.style.opacity = clamp(1.25 - s.a * 1.7);
       } else photo.style.opacity = 0;
-      const now = s.inWork > .8 && (s.fr < .1 || s.fr > .93) ? s.n : -1;
+      // the world leaves together with the section, so text never slides across a screen
+      const out = Math.max(0, scrollY - (lay.end - innerHeight)); canvas.style.transform = out ? `translateY(${-out}px)` : '';
+      const now = scrollY > lay.work - innerHeight * .3 && s.inWork > .8 && (s.fr < .1 || s.fr > .93) ? s.n : -1;
+      topLine.classList.toggle('on', scrollY > lay.work - innerHeight * .04 && (now >= 0 || innerWidth > innerHeight));
       if (now !== current) { current = now; projs.forEach((p, i) => p.classList.toggle('now', i === now)); stops.forEach((b, i) => b.classList.toggle('now', i === now)) }
       const q = clamp((scrollY - lay.work) / (lay.workH - innerHeight)) * 6; stops.forEach((b, i) => b.style.setProperty('--p', clamp(q - i)));
     }
@@ -523,7 +532,7 @@
       links.forEach(a => a.classList.toggle('active', a.hash === '#' + id)); bar.classList.toggle('on', scrollY > H * .6);
       if (!anim) return;
       const st = state.getBoundingClientRect(); if (st.top < H && st.bottom > -50) { const p = clamp((H * .9 - st.top) / (H * .4 + st.height * .6)) * said.length; said.forEach((w, i) => w.style.setProperty('--o', .25 + .75 * clamp(p - i))) }
-      const c = contact.getBoundingClientRect(); if (c.top < H) { const v = H - c.top, p = clamp(v / H), up = clamp((p - .55) / .4); contact.style.setProperty('--rx', innerWidth * (.5 + p * 1.1) + 'px'); contact.style.setProperty('--ry', v * .94 * (1 - up) + c.height * 2 * up + 'px') }
+      const c = contact.getBoundingClientRect(); if (c.top < H) { const p = clamp((H - c.top) / H); contact.style.setProperty('--rx', innerWidth * ((c.height > H * 1.1 ? 1.35 : .75) + p * 1.2) + 'px'); contact.style.setProperty('--ry', c.height * (.98 + clamp((p - .7) / .3)) + 'px') }
       const j = jobs.getBoundingClientRect(); if (j.top < H) jobs.style.setProperty('--p', clamp((H * .7 - j.top) / j.height));
       const k = kit.getBoundingClientRect(); if (k.top < H && k.bottom > 0) kit.style.setProperty('--tx', 34 - 24 * clamp((H - k.top) / (H * .95)) + 'deg');
     }
